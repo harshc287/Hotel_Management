@@ -17,6 +17,7 @@ import locationRoutes from './routes/locationRoutes.js';
 import managerRoutes from './routes/managerRoutes.js';
 import serviceRequestRoutes from './routes/serviceRequestRoutes.js';
 import restaurantRoutes from './routes/restaurantRoutes.js';
+import adminRoutes from './routes/adminRoutes.js';
 
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 import { webhook as paymentWebhook } from './controllers/paymentController.js';
@@ -57,6 +58,7 @@ export function createApp() {
   }
 
   // API routes
+  app.use('/api/admin', adminRoutes);
   app.use('/api/health', healthRoutes);
   app.use('/api/auth', authRoutes);
   app.use('/api/menu', menuRoutes);
